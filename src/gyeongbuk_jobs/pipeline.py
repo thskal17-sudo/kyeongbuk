@@ -498,7 +498,7 @@ def run(
                 subject_line(today, len(new), len(closing_soon), catch_up=catch_up),
                 html_body(
                     today, new, [] if catch_up else closing_soon, len(active), results,
-                    catch_up=catch_up, attachment_note=note,
+                    catch_up=catch_up, attachment_note=note, active=active, collected_at=now,
                 ),
                 text_body(today, new, note),
                 upload_path,

@@ -519,3 +519,23 @@ def test_korea_backup_source_is_read_by_both_and_falls_back(korea_env, monkeypat
     blocked = next(r for r in outcome.results if r.source_id == "blocked")
     assert blocked.state == "정상" and blocked.relayed and "한국 PC 가 대신 읽음" in blocked.error
     assert "도서관 독서문화프로그램 강사 모집" in [p.title for p in outcome.new]
+
+
+def test_mail_daily_report_layout():
+    from datetime import datetime
+
+    from gyeongbuk_jobs.mailer import html_body
+    from gyeongbuk_jobs.models import Posting, SourceResult
+
+    today = date(2026, 12, 5)
+    soon = Posting("s", "방과후 강사 모집", "https://e.org/1", org_name="가초", org_type="교육청·학교",
+                   district="포항시", deadline=date(2026, 12, 6))
+    later = Posting("s", "평생학습 강사 모집", "https://e.org/2", org_name="나관", org_type="평생교육·도서관",
+                    district="경주시", deadline=date(2026, 12, 20))
+    results = [SourceResult("s", "가 게시판", org_type="교육청·학교", new=1), SourceResult("t", "나 게시판", org_type="지자체")]
+    html = html_body(today, [soon, later], [soon], 2, results, active=[soon, later],
+                     collected_at=datetime(2026, 12, 5, 8, 30))
+    assert "경북 강사 공고 데일리 리포트" in html and "2026년 12월 5일 (토) 오전 수집" in html
+    assert "3일 안에 마감" in html and ">D-1<" in html and "평생학습 강사 모집" in html
+    assert "모집 중 공고 2건 한눈에 보기" in html and "지역별" in html and "기관 유형별" in html
+    assert "수집 현황" in html and "합계" in html and "유념해 주세요" in html
