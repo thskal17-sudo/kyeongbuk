@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import logging
+import signal
+import threading
 import time
+from contextlib import contextmanager
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
@@ -142,6 +145,36 @@ def import_korea(
     return results
 
 
+class SourceTimeout(BaseException):
+    """게시판 하나에서 너무 오래 멈춤 (서버가 글자를 아주 천천히 흘려보내거나 첨부 해석이 끝나지 않는 등).
+
+    상세·첨부 읽기의 'except Exception' 에 삼켜지지 않도록 BaseException 으로 둔다."""
+
+
+@contextmanager
+def source_deadline(seconds: float):
+    """게시판 하나를 seconds 초 안에 끝내게 한다. 넘기면 SourceTimeout.
+
+    2026-12-10 경주시종합사회복지관에서 수집이 멈춰 30분 작업 제한에 걸려 세 번 다 메일이 나가지 않았다.
+    요청마다 시간 제한이 있어도 막히는 곳이 있어 게시판 단위로 한 번 더 막는다.
+    SIGALRM 이 있는 곳(GitHub 리눅스 서버)의 주 스레드에서만 걸고, 없으면(Windows 한국 PC) 그냥 돈다.
+    """
+    if seconds <= 0 or not hasattr(signal, "SIGALRM") or threading.current_thread() is not threading.main_thread():
+        yield
+        return
+
+    def _expired(signum, frame):
+        raise SourceTimeout(f"게시판 하나에서 {seconds / 60:.0f}분 넘게 멈춰 건너뜀")
+
+    previous = signal.signal(signal.SIGALRM, _expired)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
 def collect_all(
     sources: list[Source],
     rules: Rules,
@@ -151,6 +184,7 @@ def collect_all(
     detail_limit: int = 250,
     time_limit: float = 20 * 60,
     clock: Callable[[], float] = time.monotonic,
+    source_limit: float = 4 * 60,
 ) -> list[SourceResult]:
     """모든 소스를 수집한다. 실패(오류·0건)한 소스는 끝에서 한 번 더 시도한다 (관공서 서버의 일시 장애 대비).
 
@@ -170,7 +204,7 @@ def collect_all(
             result.state, result.error = "시간초과", f"수집 시간 {time_limit / 60:.0f}분을 넘겨 건너뜀"
             results.append(result)
         else:
-            results.append(_collect_source(src, rules, store, http, now, budget))
+            results.append(_collect_guarded(src, rules, store, http, now, budget, source_limit))
 
     retry = [i for i, r in enumerate(results) if r.state in ("오류", "0건", "접속불가")]
     if retry and not out_of_time():
@@ -180,8 +214,21 @@ def collect_all(
             log.warning("수집 시간 %.0f분을 넘겨 나머지 재시도는 건너뜀", time_limit / 60)
             break
         log.info("다시 시도: %s (%s)", sources[i].name, results[i].error)
-        results[i] = _collect_source(sources[i], rules, store, http, now, budget)
+        results[i] = _collect_guarded(sources[i], rules, store, http, now, budget, source_limit)
     return results
+
+
+def _collect_guarded(
+    src: Source, rules: Rules, store: Store, http: Http, now: datetime, budget: dict[str, int], limit: float
+) -> SourceResult:
+    try:
+        with source_deadline(limit):
+            return _collect_source(src, rules, store, http, now, budget)
+    except SourceTimeout as exc:
+        log.warning("수집 멈춤 %s: %s", src.id, exc)
+        result = SourceResult(src.id, src.name, src.org_type, src.url or "")
+        result.state, result.error = "시간초과", str(exc)
+        return result
 
 
 def describe_failure(exc: Exception) -> tuple[str, str]:

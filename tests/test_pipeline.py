@@ -539,3 +539,34 @@ def test_mail_daily_report_layout():
     assert "3일 안에 마감" in html and ">D-1<" in html and "평생학습 강사 모집" in html
     assert "모집 중 공고 2건 한눈에 보기" in html and "지역별" in html and "기관 유형별" in html
     assert "수집 현황" in html and "합계" in html and "유념해 주세요" in html
+
+
+def test_stuck_source_is_cut_off_and_others_continue(monkeypatch):
+    """게시판 하나가 멈춰도(12/10 경주시종합사회복지관) 시간 제한으로 끊고 다음 게시판을 수집한다."""
+    import time as _time
+
+    from gyeongbuk_jobs import pipeline
+    from gyeongbuk_jobs.models import SourceResult
+
+    calls = []
+
+    def fake_collect(src, rules, store, http, now, budget):
+        calls.append(src.id)
+        if src.id == "stuck":
+            try:
+                _time.sleep(5)
+            except Exception:  # 상세·첨부의 'except Exception' 에 삼켜지지 않아야 한다
+                pass
+            _time.sleep(5)
+        return SourceResult(src.id, src.name)
+
+    class _Src:
+        def __init__(self, i):
+            self.id, self.name, self.org_type, self.url = i, i, "", ""
+
+    monkeypatch.setattr(pipeline, "_collect_source", fake_collect)
+    started = _time.monotonic()
+    results = pipeline.collect_all([_Src("stuck"), _Src("ok")], None, None, None, NOW, source_limit=0.3)
+    assert _time.monotonic() - started < 3
+    assert [r.state for r in results] == ["시간초과", "정상"] and calls == ["stuck", "ok"]
+    assert "멈춰 건너뜀" in results[0].error

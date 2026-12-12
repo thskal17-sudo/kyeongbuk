@@ -213,7 +213,8 @@ class Http:
         chunks: list[bytes] = []
         size = 0
         try:
-            for chunk in resp.iter_content(chunk_size=65536):
+            # 작게 받아야 글자를 아주 느리게 흘려보내는 서버도 max_seconds 에서 끊긴다
+            for chunk in resp.iter_content(chunk_size=8192):
                 chunks.append(chunk)
                 size += len(chunk)
                 if size > self.max_bytes:
