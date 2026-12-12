@@ -787,7 +787,23 @@ sources:
     org_type: 지자체
     district: 경북전체
     collector: generic_board
-    url: "https://www.gb.go.kr/Main/page.do?mnu_uid=2917&BD_CODE=dobo"
+    # 2026-12 누리집 개편으로 옛 주소(Main/page.do?mnu_uid=2917&BD_CODE=dobo)가 첫 화면으로 넘어가 0건이 됐다.
+    # 상세는 POST(/board/view.do)라 링크는 목록 주소로 둔다 (고시공고와 같음)
+    url: "https://www.gb.go.kr/page/12876/11900.do"
+    pages: 1
+    keyword_filter: true
+    phase: 2
+    enabled: true
+    verified: true
+    options:
+      org_prefix: 경상북도
+
+  - id: gb_notice
+    name: 경상북도청 알림마당 (도·소속기관 채용 공고)
+    org_type: 지자체
+    district: 경북전체
+    collector: generic_board
+    url: "https://www.gb.go.kr/page/10102/10000.do"
     pages: 1
     keyword_filter: true
     phase: 2
