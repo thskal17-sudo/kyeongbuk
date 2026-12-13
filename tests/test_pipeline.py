@@ -581,3 +581,27 @@ def test_list_date_without_year_is_never_in_the_future():
     assert _list_date("등록일 01.23", today) == date(2026, 1, 23)
     assert _list_date("12-20", today) == date(2025, 12, 20)
     assert _list_date("2026-11-27", today) == date(2026, 11, 27)
+
+
+def test_browser_proxy_settings_split_credentials():
+    from gyeongbuk_jobs.browser import proxy_settings
+
+    assert proxy_settings("") is None
+    assert proxy_settings("http://user:p%40ss@10.0.0.1:8888") == {
+        "server": "http://10.0.0.1:8888", "username": "user", "password": "p@ss",
+    }
+    assert proxy_settings("http://10.0.0.1:3128") == {"server": "http://10.0.0.1:3128"}
+
+
+def test_browser_board_without_playwright_is_not_configured(monkeypatch):
+    from gyeongbuk_jobs import browser
+    from gyeongbuk_jobs.collectors import COLLECTORS, NotConfigured
+    from gyeongbuk_jobs.config import Source
+
+    def boom(self, *a, **k):
+        raise browser.BrowserUnavailable("없음")
+
+    monkeypatch.setattr(browser.Browser, "render", boom)
+    src = Source(id="x", name="x", org_type="복지관", district="경북전체", collector="browser_board", url="https://a.kr/")
+    with pytest.raises(NotConfigured):
+        COLLECTORS["browser_board"](src, None, date(2026, 12, 13)).collect()

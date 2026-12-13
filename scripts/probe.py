@@ -41,6 +41,7 @@ RAW_FROM = ""
 GREP: re.Pattern | None = None
 GREP_LIMIT = 8
 FOLLOW_JS = False
+BROWSER = False
 AROUND: list[str] = ["접수기간", "모집기간", "신청기간", "마감"]
 FORM_POST: tuple[str, dict[str, str]] | None = None  # (폼 셀렉터, 추가 값): GET 후 폼을 POST 한 응답을 본다
 
@@ -55,7 +56,11 @@ def clip(text: str | None, n: int = 120) -> str:
 
 
 def fetch(url: str) -> requests.Response:
-    print(f"  … {time.strftime('%H:%M:%S')} GET {url}", flush=True)
+    print(f"  … {time.strftime('%H:%M:%S')} GET {url}" + (" (브라우저)" if BROWSER else ""), flush=True)
+    if BROWSER:  # --browser: 스크립트가 그린 뒤의 화면
+        from gyeongbuk_jobs.browser import shared_browser
+
+        return shared_browser().render(url)
     try:
         return HTTP.get(url)
     except requests.HTTPError as exc:  # 진단 목적이라 4xx/5xx 응답도 그대로 보여준다
@@ -377,6 +382,7 @@ def main() -> int:
     parser.add_argument("--raw", type=int, default=0, help="--parse 에서 본문 HTML 을 이 글자 수만큼 출력")
     parser.add_argument("--raw-from", default="", help="--raw 출력을 이 글자가 처음 나오는 곳부터 시작")
     parser.add_argument("--grep", default=None, help="--parse 에서 HTML 에 이 정규식이 나오는 곳을 출력")
+    parser.add_argument("--browser", action="store_true", help="--url 을 실제 브라우저(Playwright)로 열어 스크립트가 그린 화면을 본다")
     parser.add_argument("--follow-js", action="store_true", help="--grep 을 같은 사이트의 외부 JS 파일에도 적용")
     parser.add_argument("--grep-limit", type=int, default=8, help="--grep 에서 보여 줄 최대 건수")
     parser.add_argument("--browser-ua", action="store_true", help="봇 표시 없는 일반 브라우저 User-Agent 사용")
@@ -388,7 +394,7 @@ def main() -> int:
     parser.add_argument("--attach", action="store_true", help="--url(상세 페이지)의 첨부 공고문을 내려받아 글자와 마감일 확인")
     parser.add_argument("--attach-template", default=None, help="--attach 에서 쓸 첨부 주소 틀 (sources.yaml 의 attachment_template)")
     args = parser.parse_args()
-    global RAW, RAW_FROM, GREP, FOLLOW_JS, FORM_POST, GREP_LIMIT
+    global RAW, RAW_FROM, GREP, FOLLOW_JS, FORM_POST, GREP_LIMIT, BROWSER
     GREP_LIMIT = args.grep_limit
     RAW, RAW_FROM = args.raw, args.raw_from
     if args.form_post:
@@ -397,6 +403,7 @@ def main() -> int:
         FORM_POST = (args.form_post, dict(parse_qsl(args.data, keep_blank_values=True)))
     GREP = re.compile(args.grep) if args.grep else None
     FOLLOW_JS = args.follow_js
+    BROWSER = args.browser
     if args.browser_ua:
         HTTP.session.headers["User-Agent"] = (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"

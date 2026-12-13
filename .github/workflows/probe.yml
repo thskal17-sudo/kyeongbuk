@@ -45,6 +45,7 @@ jobs:
           PY=$(command -v python || command -v python3 || command -v py)
           echo "PY=$PY" >> "$GITHUB_ENV"
           "$PY" -m pip install -q -r requirements.txt
+          "$PY" -m pip install -q playwright || true
       # set -f: URL 의 ? 등이 파일 이름으로 확장되지 않게 함
       - if: github.event_name == 'push'
         run: '"$PY" scripts/probe.py --no-reach --parse --url-file scripts/probe_urls.txt'

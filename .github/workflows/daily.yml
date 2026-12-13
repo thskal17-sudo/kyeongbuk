@@ -42,6 +42,9 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # 목록을 스크립트로 그리는 게시판(collector: browser_board)용. 러너에 깔린 Chrome 을 쓰므로 브라우저는 받지 않음
+      - run: pip install -q playwright || echo "playwright 설치 실패 - 브라우저 게시판은 '설정필요'로 표시됨"
+
       - name: 이전 수집 기록(DB) 가져오기
         run: |
           bash scripts/state_db.sh restore

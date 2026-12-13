@@ -47,7 +47,7 @@ from bs4 import BeautifulSoup, Tag
 from ..classify import infer_district
 from ..dates import extract_deadline, has_full_date, parse_date
 from ..models import Posting
-from .base import Collector
+from .base import Collector, NotConfigured
 
 _HEADER_MAP = {
     "title": r"제목|공고명|모집명|프로그램명|강좌명",
@@ -149,6 +149,25 @@ class BoardCollector(Collector):
             return None
         step = self.source.options.get("page_offset")
         return set_query(url, **{param: (page - 1) * step if step else page})
+
+
+class BrowserBoardCollector(BoardCollector):
+    """글 목록을 자바스크립트로 그리는 게시판: 실제 브라우저로 열어 그려진 화면을 같은 파서로 읽는다.
+
+    options.wait_for: 목록이 그려졌는지 기다릴 CSS 선택자 (없으면 네트워크가 조용해질 때까지 + 1.5초)
+    상세 페이지도 스크립트로 그리는 곳이 많아 상세는 열지 않는다 (detail_get 을 따로 주면 그대로 따름).
+    """
+
+    def fetch_page(self, page: int):
+        from ..browser import BrowserUnavailable, shared_browser
+
+        url = self.page_url(page)
+        if url is None:
+            return None
+        try:
+            return shared_browser().render(url, self.source.options.get("wait_for"))
+        except BrowserUnavailable as exc:
+            raise NotConfigured(str(exc)) from exc
 
 
 def _with_prefix(prefix: str | None, org: str) -> str:
