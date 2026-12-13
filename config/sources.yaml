@@ -3578,6 +3578,141 @@ sources:
       org_fixed: true
       include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
+  - id: yj9988_notice
+    name: 영주시노인복지관 공지사항
+    org_type: 복지관
+    district: 영주시
+    collector: generic_board
+    url: "https://www.yj9988.or.kr/news/news_010100.html"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영주시노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+
+  - id: yj9988_recruit
+    name: 영주시노인복지관 채용공고 (강사 모집)
+    org_type: 복지관
+    district: 영주시
+    collector: generic_board
+    url: "https://www.yj9988.or.kr/news/news_060100.html"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영주시노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+
+  - id: smail_notice
+    name: 의성노인복지관 알림마당
+    org_type: 복지관
+    district: 의성군
+    collector: generic_board
+    url: "https://smail.or.kr/board/bbs/board.php?bo_table=notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 의성노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+
+  - id: smail_recruit
+    name: 의성노인복지관 채용안내
+    org_type: 복지관
+    district: 의성군
+    collector: generic_board
+    url: "https://smail.or.kr/board/bbs/board.php?bo_table=recruit"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 의성노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+
+  - id: cdcrc_notice
+    name: 청도군장애인복지관 공지사항
+    org_type: 복지관
+    district: 청도군
+    collector: generic_board
+    url: "http://www.cdcrc.or.kr/cdrc/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 청도군장애인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+
+  - id: cgrc_notice
+    name: 칠곡군장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 칠곡군
+    collector: generic_board
+    url: "http://www.cgrc.or.kr/ccrc/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 칠곡군장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "ul.list-body > li"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: cgrc_recruit
+    name: 칠곡군장애인종합복지관 채용공고
+    org_type: 복지관
+    district: 칠곡군
+    collector: generic_board
+    url: "http://www.cgrc.or.kr/ccrc/bbs/board.php?bo_table=bo_02"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 칠곡군장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "ul.list-body > li"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: gumissyouth_notice
+    name: 구미선산청소년수련관 공지사항
+    org_type: 청소년
+    district: 구미시
+    collector: generic_board
+    url: "https://www.gumissyouth.org/pages/sub.htm?nav_code=ssy1554113362"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 구미선산청소년수련관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      kr_relay: true
+
 
   # ─────────────────────────────── 해외 서버(GitHub 러너) 접속이 안 돼서 뺀 곳 (2026-10-05)
   # 포항시시설관리공단(phsisul.org 404), 구미도시공사(접속 오류 화면), 경주시설관리공단(목록이 스크립트로 그려짐 → 경주시 채용공고로 받음),
