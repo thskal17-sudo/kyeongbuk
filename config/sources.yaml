@@ -3891,33 +3891,13 @@ sources:
       org_fixed: true
       include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
-  # 해외 접속에 403. 주소가 .org 라 자동으로는 중계를 안 거쳐서 kr_relay
+  # 해외 접속에 403. 주소가 .org 라 자동으로는 중계를 안 거쳐서 kr_relay (채용 공고도 공지사항에 올림)
   - id: mgrehab_notice
     name: 문경시장애인종합복지관 공지사항
     org_type: 복지관
     district: 문경시
     collector: generic_board
     url: "http://www.mgrehab.org/mgrehab/bbs/board.php?bo_table=bo_01"
-    pages: 1
-    keyword_filter: true
-    phase: 3
-    enabled: true
-    verified: true
-    options:
-      org_name: 문경시장애인종합복지관
-      org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
-      kr_relay: true
-      row_selector: "ul.list-body > li"
-      date_selector: "div.wr-date"
-      key_param: "wr_id"
-
-  - id: mgrehab_recruit
-    name: 문경시장애인종합복지관 채용정보
-    org_type: 복지관
-    district: 문경시
-    collector: generic_board
-    url: "http://www.mgrehab.org/mgrehab/bbs/board.php?bo_table=bo_02"
     pages: 1
     keyword_filter: true
     phase: 3
