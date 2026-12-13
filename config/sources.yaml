@@ -3891,6 +3891,47 @@ sources:
       org_fixed: true
       include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
+  # 해외 접속에 403. 주소가 .org 라 자동으로는 중계를 안 거쳐서 kr_relay
+  - id: mgrehab_notice
+    name: 문경시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 문경시
+    collector: generic_board
+    url: "http://www.mgrehab.org/mgrehab/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 문경시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      kr_relay: true
+      row_selector: "ul.list-body > li"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: mgrehab_recruit
+    name: 문경시장애인종합복지관 채용정보
+    org_type: 복지관
+    district: 문경시
+    collector: generic_board
+    url: "http://www.mgrehab.org/mgrehab/bbs/board.php?bo_table=bo_02"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 문경시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      kr_relay: true
+      row_selector: "ul.list-body > li"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
 
   # ─────────────────────────────── 해외 서버(GitHub 러너) 접속이 안 돼서 뺀 곳 (2026-10-05)
   # 포항시시설관리공단(phsisul.org 404), 구미도시공사(접속 오류 화면), 경주시설관리공단(목록이 스크립트로 그려짐 → 경주시 채용공고로 받음),
