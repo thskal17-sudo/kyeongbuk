@@ -2813,11 +2813,11 @@ sources:
     org_type: 청소년
     district: 포항시
     collector: generic_board
-    url: "https://phyf.or.kr/notice/recruit"
+    url: "https://www.phyf.or.kr/notice/recruit"
     pages: 1
     keyword_filter: true
     phase: 3
-    enabled: false
+    enabled: true
     verified: true
     options:
       org_name: 포항시청소년재단
@@ -2884,6 +2884,693 @@ sources:
       org_name: 경산시노인종합복지관
       org_fixed: true
       include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 활동지도, 인력풀]
+
+
+  # ─────────────────────────────── 2026-12-13 추가: 시군 복지관·문화재단·청소년 기관 게시판
+  # 강사·코치·지도자 모집 글만 받는다 (include). 목록형(div) 게시판은 row_selector 로 줄을 잡는다
+  - id: pbjb_notice
+    name: 포항시북부장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 포항시
+    collector: generic_board
+    url: "http://www.pbjb.or.kr/pbjb/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 포항시북부장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.wr-subject)"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: echangpo_notice
+    name: 창포종합사회복지관 공지사항
+    org_type: 복지관
+    district: 포항시
+    collector: generic_board
+    url: "http://www.echangpo.or.kr/g5/bbs/board.php?bo_table=notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 창포종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: pcwc_notice
+    name: 포항종합사회복지관 공지사항
+    org_type: 복지관
+    district: 포항시
+    collector: generic_board
+    url: "http://www.pcwc.kr/bbs/board.php?bo_table=ph_notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 포항종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: gjrehab_recruit
+    name: 경주시장애인종합복지관 채용공고
+    org_type: 복지관
+    district: 경주시
+    collector: generic_board
+    url: "https://gjrehab.or.kr/%EB%B3%B5%EC%A7%80%EA%B4%80%EC%86%8C%EC%8B%9D-2/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-2/%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0/"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경주시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: gjrehab_notice
+    name: 경주시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 경주시
+    collector: generic_board
+    url: "https://gjrehab.or.kr/%EB%B3%B5%EC%A7%80%EA%B4%80%EC%86%8C%EC%8B%9D-2/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-2/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경주시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: gumirehab_notice
+    name: 구미시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 구미시
+    collector: generic_board
+    url: "http://www.gumirehab.or.kr/gumirehab/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 구미시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.wr-subject)"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: geumo_notice
+    name: 금오종합사회복지관 공지사항
+    org_type: 복지관
+    district: 구미시
+    collector: generic_board
+    url: "https://www.geumo.or.kr/bbs/board.php?bo_table=notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 금오종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: adwelfare_recruit
+    name: 안동시종합사회복지관 인재채용
+    org_type: 복지관
+    district: 안동시
+    collector: generic_board
+    url: "http://adwelfare.or.kr/new/bbs/board.php?bo_table=adw_recruitment"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 안동시종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "li:has(a.na-subject)"
+      title_selector: "a.na-subject"
+      key_param: "wr_id"
+
+  - id: adwelfare_notice
+    name: 안동시종합사회복지관 복지관 소식
+    org_type: 복지관
+    district: 안동시
+    collector: generic_board
+    url: "http://adwelfare.or.kr/new/bbs/board.php?bo_table=adw_noot"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 안동시종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "li:has(a.na-subject)"
+      title_selector: "a.na-subject"
+      key_param: "wr_id"
+
+  - id: adrehab_recruit
+    name: 안동시장애인종합복지관 채용공고
+    org_type: 복지관
+    district: 안동시
+    collector: generic_board
+    url: "https://adrehab.or.kr/new/bbs/board.php?bo_table=employboard"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 안동시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "li:has(a.na-subject)"
+      title_selector: "a.na-subject"
+      key_param: "wr_id"
+
+  - id: adrehab_notice
+    name: 안동시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 안동시
+    collector: generic_board
+    url: "https://adrehab.or.kr/new/bbs/board.php?bo_table=notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 안동시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "li:has(a.na-subject)"
+      title_selector: "a.na-subject"
+      key_param: "wr_id"
+
+  - id: gbrc_notice
+    name: 경상북도장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 경북전체
+    collector: generic_board
+    url: "http://www.gbrc.or.kr/gbrc/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경상북도장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.wr-subject)"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: knbok_notice
+    name: 김천시노인복지관 고시공고 (노년사회화교육·문해 강사)
+    org_type: 복지관
+    district: 김천시
+    collector: generic_board
+    url: "http://www.knbok.or.kr/bbs/board.php?bo_table=anotice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 김천시노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: ":has(> .bo_subject):not(.bo_subject)"
+      title_selector: "a.bo_subject"
+      date_selector: ".bo_info"
+      key_param: "wr_id"
+
+  - id: gcwd_notice
+    name: 김천시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 김천시
+    collector: generic_board
+    url: "https://www.gcwd.or.kr/notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 김천시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: bugok_notice
+    name: 김천부곡사회복지관 공지사항
+    org_type: 복지관
+    district: 김천시
+    collector: generic_board
+    url: "https://xn--399a9b13cl80b2taj6m36sgmfj3z.kr/notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 김천부곡사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.wr-subject)"
+      title_selector: "div.wr-subject a"
+
+  - id: yjrehab_notice
+    name: 영주시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 영주시
+    collector: generic_board
+    url: "http://yjrehab.or.kr/bbs/board.php?bo_table=4010"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영주시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "[class$=table_list_wrap] li"
+      title_selector: "p.sbj"
+      key_param: "wr_id"
+
+  - id: ycwc_notice
+    name: 영천시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 영천시
+    collector: generic_board
+    url: "https://www.ycwc.or.kr/ycwc/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영천시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.wr-subject)"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: sangjucrc_notice
+    name: 상주시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 상주시
+    collector: generic_board
+    url: "http://www.sangjucrc.or.kr/sangjucrc/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 상주시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.wr-subject)"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: mgbokji_notice
+    name: 문경시종합사회복지관 알림마당
+    org_type: 복지관
+    district: 문경시
+    collector: generic_board
+    url: "https://mgbokji.or.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 문경시종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: gsnb_notice
+    name: 금성노인복지관 소통과 알림 (노인교실 강사)
+    org_type: 복지관
+    district: 의성군
+    collector: generic_board
+    url: "https://www.gsnb.or.kr/bbs/board.php?bo_table=gs_notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 금성노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: gsnb_recruit
+    name: 금성노인복지관 채용공고
+    org_type: 복지관
+    district: 의성군
+    collector: generic_board
+    url: "https://www.gsnb.or.kr/bbs/board.php?bo_table=gs_recruit"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 금성노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: yygswc_recruit
+    name: 영양군노인복지관 채용공고 (강사 모집)
+    org_type: 복지관
+    district: 영양군
+    collector: generic_board
+    url: "https://www.yygswc.or.kr/board/list.asp?board=bd06&gubun=1"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영양군노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: yygswc_notice
+    name: 영양군노인복지관 공지사항
+    org_type: 복지관
+    district: 영양군
+    collector: generic_board
+    url: "https://www.yygswc.or.kr/board/list.asp?board=notice&gubun=1"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영양군노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: ycsilver_notice
+    name: 예천군노인복지관 공지사항
+    org_type: 복지관
+    district: 예천군
+    collector: generic_board
+    url: "https://www.ycsilver.org/public/sub6/sub1.asp"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 예천군노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      kr_relay: true
+
+  - id: bonghwa_senior_notice
+    name: 봉화군노인복지관 공지사항
+    org_type: 복지관
+    district: 봉화군
+    collector: generic_board
+    url: "http://www.bonghwa.or.kr/notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 봉화군노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: bonghwa_senior_recruit
+    name: 봉화군노인복지관 채용공고
+    org_type: 복지관
+    district: 봉화군
+    collector: generic_board
+    url: "http://www.bonghwa.or.kr/work"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 봉화군노인복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: ujrehab_notice
+    name: 울진군장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 울진군
+    collector: generic_board
+    url: "http://www.ujrehab.or.kr/ujrehab/bbs/board.php?bo_table=bo_01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 울진군장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.wr-subject)"
+      date_selector: "div.wr-date"
+      key_param: "wr_id"
+
+  - id: sjwelfare_notice
+    name: 성주군종합사회복지관 공지사항
+    org_type: 복지관
+    district: 성주군
+    collector: generic_board
+    url: "https://www.sjwelfare.or.kr/front/index.php?g_page=company&m_page=company01"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 성주군종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: gacf_notice
+    name: 경북문화재단 공지사항
+    org_type: 문화재단
+    district: 경북전체
+    collector: generic_board
+    url: "https://www.gacf.kr/home/sub1/sub1.asp"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경북문화재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.subject)"
+      title_selector: "div.subject a"
+      date_selector: "div.date"
+      key_param: "aseq"
+
+  - id: gacf_recruit
+    name: 경북문화재단 채용공고
+    org_type: 문화재단
+    district: 경북전체
+    collector: generic_board
+    url: "https://www.gacf.kr/home/sub1/sub2.asp"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경북문화재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.subject)"
+      title_selector: "div.subject a"
+      date_selector: "div.date"
+      key_param: "aseq"
+
+  - id: kfce_notice
+    name: 한국정신문화재단 알림마당
+    org_type: 문화재단
+    district: 안동시
+    collector: generic_board
+    url: "https://www.kfce.or.kr/home/sub4/sub1.asp"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 한국정신문화재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.subject)"
+      title_selector: "div.subject a"
+      date_selector: "div.date"
+      key_param: "aseq"
+
+  - id: kfce_recruit
+    name: 한국정신문화재단 채용공고
+    org_type: 문화재단
+    district: 안동시
+    collector: generic_board
+    url: "https://www.kfce.or.kr/home/sub4/sub4.asp"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 한국정신문화재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "div:has(> div.subject)"
+      title_selector: "div.subject a"
+      date_selector: "div.date"
+      key_param: "aseq"
+
+  - id: cctf_notice
+    name: 청송문화관광재단 공지사항 (체험 강사 모집)
+    org_type: 문화재단
+    district: 청송군
+    collector: generic_board
+    url: "https://www.cctf.or.kr/coding/sub5/sub1.asp"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 청송문화관광재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: cctf_recruit
+    name: 청송문화관광재단 채용공고
+    org_type: 문화재단
+    district: 청송군
+    collector: generic_board
+    url: "https://www.cctf.or.kr/coding/sub5/sub3.asp"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 청송문화관광재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: ydct_notice
+    name: 영덕문화관광재단 알림
+    org_type: 문화재단
+    district: 영덕군
+    collector: generic_board
+    url: "https://www.ydct.org/board/notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영덕문화관광재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      kr_relay: true
+
+  - id: ydct_public
+    name: 영덕문화관광재단 고시·공고
+    org_type: 문화재단
+    district: 영덕군
+    collector: generic_board
+    url: "https://www.ydct.org/board/public"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영덕문화관광재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      kr_relay: true
+
+  - id: gsctf_notice
+    name: 경산문화관광재단 알림마당
+    org_type: 문화재단
+    district: 경산시
+    collector: generic_board
+    url: "https://gsctf.or.kr/user/notice/announcement"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경산문화관광재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      row_selector: "ul:has(> li[data-col-idx=tit])"
+      link_template: "https://gsctf.or.kr/user/notice/announcement/view?idx={0}"
+
+  - id: phyf_notice
+    name: 포항시청소년재단 공지사항
+    org_type: 청소년
+    district: 포항시
+    collector: generic_board
+    url: "https://www.phyf.or.kr/notice/notice"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 포항시청소년재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+
+  - id: phyf_counsel_notice
+    name: 포항시청소년상담복지센터 공지사항
+    org_type: 청소년
+    district: 포항시
+    collector: generic_board
+    url: "https://www.phyf.or.kr/facilities/notice?category=counseling"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 포항시청소년재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
 
 
   # ─────────────────────────────── 해외 서버(GitHub 러너) 접속이 안 돼서 뺀 곳 (2026-10-05)
