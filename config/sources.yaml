@@ -3732,7 +3732,7 @@ sources:
       include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "div.bbs-list-row"
       title_selector: "div.bbs-title a"
-      date_selector: "div[data-label=작성일]"
+      date_selector: "div[data-label=작성일], div[data-label=등록일], div[data-label=날짜], div[data-label=작성날짜]"
       key_param: "no"
 
   - id: gscrc_recruit
@@ -3752,7 +3752,7 @@ sources:
       include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "div.bbs-list-row"
       title_selector: "div.bbs-title a"
-      date_selector: "div[data-label=작성일]"
+      date_selector: "div[data-label=작성일], div[data-label=등록일], div[data-label=날짜], div[data-label=작성날짜]"
       key_param: "no"
 
   # 화면 전체를 스크립트로 조립하는 홈페이지 제작 도구 → 실제 브라우저로 열어 읽음 (collector: browser_board)
