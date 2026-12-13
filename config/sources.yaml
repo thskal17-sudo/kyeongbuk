@@ -3714,6 +3714,184 @@ sources:
       kr_relay: true
 
 
+  # 표 대신 div 줄 (<div class="bbs-list-row"> … <div class="column bbs-title"><a href="?no=773&bbs_cmd=view…">)
+  - id: gscrc_notice
+    name: 경산시장애인종합복지관 공지사항
+    org_type: 복지관
+    district: 경산시
+    collector: generic_board
+    url: "http://www.gscrc.or.kr/02_sub/01_sub.html"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경산시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "div.bbs-list-row"
+      title_selector: "div.bbs-title a"
+      date_selector: "div[data-label=작성일]"
+      key_param: "no"
+
+  - id: gscrc_recruit
+    name: 경산시장애인종합복지관 채용공고
+    org_type: 복지관
+    district: 경산시
+    collector: generic_board
+    url: "http://www.gscrc.or.kr/02_sub/07_sub.html"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경산시장애인종합복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "div.bbs-list-row"
+      title_selector: "div.bbs-title a"
+      date_selector: "div[data-label=작성일]"
+      key_param: "no"
+
+  # 화면 전체를 스크립트로 조립하는 홈페이지 제작 도구 → 실제 브라우저로 열어 읽음 (collector: browser_board)
+  - id: ycswc_notice
+    name: 영천시종합사회복지관 공지사항
+    org_type: 복지관
+    district: 영천시
+    collector: browser_board
+    url: "https://www.ycswc.or.kr/main/sub.html?pageCode=17"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 영천시종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      detail_get: false
+
+  - id: sjbokji_notice
+    name: 상주시종합사회복지관 공지사항
+    org_type: 복지관
+    district: 상주시
+    collector: browser_board
+    url: "https://www.sjbokji.or.kr/main/sub.html?pageCode=16"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 상주시종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      detail_get: false
+
+  - id: sjbokji_recruit
+    name: 상주시종합사회복지관 채용정보
+    org_type: 복지관
+    district: 상주시
+    collector: browser_board
+    url: "https://www.sjbokji.or.kr/main/sub.html?pageCode=17"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 상주시종합사회복지관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      detail_get: false
+
+  # 목록을 암호화한 ajax 로 받아 그림 → 브라우저. <li><a onclick="moveDetail(20798);"><dl><dt>제목</dt><dd class="date">팀 | 2026-12-09</dd>
+  # 상세는 POST 라서 링크는 목록 화면으로 둠
+  - id: phcf_notice
+    name: 포항문화재단 공지사항
+    org_type: 문화재단
+    district: 포항시
+    collector: browser_board
+    url: "https://www.phcf.or.kr/phcf/notice/view.do"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 포항문화재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      wait_for: "a[onclick^=moveDetail]"
+      row_selector: "li:has(> a[onclick^=moveDetail])"
+      title_selector: "dt"
+      date_selector: "dd.date"
+      link_template: "https://www.phcf.or.kr/phcf/notice/view.do#{0}"
+      detail_get: false
+
+  - id: phcf_recruit
+    name: 포항문화재단 채용공고
+    org_type: 문화재단
+    district: 포항시
+    collector: browser_board
+    url: "https://www.phcf.or.kr/phcf/recruitment/view.do"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 포항문화재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      wait_for: "a[onclick^=moveDetail]"
+      row_selector: "li:has(> a[onclick^=moveDetail])"
+      title_selector: "dt"
+      date_selector: "dd.date"
+      link_template: "https://www.phcf.or.kr/phcf/recruitment/view.do#{0}"
+      detail_get: false
+
+  - id: phcf_contest
+    name: 포항문화재단 공모·모집 안내
+    org_type: 문화재단
+    district: 포항시
+    collector: browser_board
+    url: "https://www.phcf.or.kr/phcf/contestsub/view.do"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 포항문화재단
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      wait_for: "a[onclick^=moveDetail]"
+      row_selector: "li:has(> a[onclick^=moveDetail])"
+      title_selector: "dt"
+      date_selector: "dd.date"
+      link_template: "https://www.phcf.or.kr/phcf/contestsub/view.do#{0}"
+      detail_get: false
+
+  - id: gjyouth_notice
+    name: 경주시청소년수련관 공지사항
+    org_type: 청소년
+    district: 경주시
+    collector: generic_board
+    url: "https://www.gyeongju.go.kr/youth/page.do?mnu_uid=3952"
+    pages: 1
+    keyword_filter: true
+    phase: 3
+    enabled: true
+    verified: true
+    options:
+      org_name: 경주시청소년수련관
+      org_fixed: true
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+
+
   # ─────────────────────────────── 해외 서버(GitHub 러너) 접속이 안 돼서 뺀 곳 (2026-10-05)
   # 포항시시설관리공단(phsisul.org 404), 구미도시공사(접속 오류 화면), 경주시설관리공단(목록이 스크립트로 그려짐 → 경주시 채용공고로 받음),
   # 경상북도체육회(gbsports.or.kr 도메인 없음), 경주·김천·안동·칠곡 체육회(인증서 오류·403·빈 목록), 상주 생활체육공원(연결 끊김),
