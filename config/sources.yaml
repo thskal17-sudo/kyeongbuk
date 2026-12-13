@@ -3686,7 +3686,7 @@ sources:
     pages: 1
     keyword_filter: true
     phase: 3
-    enabled: true
+    enabled: false  # 2018 년 글이 마지막 (채용은 공지사항에 올림)
     verified: true
     options:
       org_name: 칠곡군장애인종합복지관
