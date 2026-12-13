@@ -211,8 +211,8 @@ def _clean(text: str | None) -> str:
 
 
 def _list_date(text: str, today: date) -> date | None:
-    """목록 날짜 칸. 연도 없는 '09-03'(그누보드 기본 목록)은 오늘 이전의 가장 가까운 날로 본다."""
-    m = re.fullmatch(r"\s*(\d{1,2})-(\d{1,2})\s*", text or "")
+    """목록 날짜 칸. 연도 없는 '09-03'·'01.23'(그누보드 목록)은 오늘 이전의 가장 가까운 날로 본다."""
+    m = re.fullmatch(r"[^\d]*?(\d{1,2})[-.](\d{1,2})\.?\s*", text or "")  # '등록일 12.09' 처럼 앞에 이름표
     if not m:
         return parse_date(text, today)
     for year in (today.year, today.year - 1):

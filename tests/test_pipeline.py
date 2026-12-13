@@ -570,3 +570,14 @@ def test_stuck_source_is_cut_off_and_others_continue(monkeypatch):
     assert _time.monotonic() - started < 3
     assert [r.state for r in results] == ["시간초과", "정상"] and calls == ["stuck", "ok"]
     assert "멈춰 건너뜀" in results[0].error
+
+
+def test_list_date_without_year_is_never_in_the_future():
+    from gyeongbuk_jobs.collectors.board import _list_date
+
+    today = date(2026, 12, 13)
+    assert _list_date("01.23", today) == date(2026, 1, 23)
+    assert _list_date("12.09", today) == date(2026, 12, 9)
+    assert _list_date("등록일 01.23", today) == date(2026, 1, 23)
+    assert _list_date("12-20", today) == date(2025, 12, 20)
+    assert _list_date("2026-11-27", today) == date(2026, 11, 27)
