@@ -2807,7 +2807,7 @@ sources:
       org_fixed: true
       include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 활동지도, 인력풀]
 
-  # 2026-10-31 확인: phyf.or.kr 이 어느 주소든 포항시청 첫 화면(www.pohang.go.kr/main.do)으로 넘어감 (중계·직접 모두, 10/30 부터 0건). 포항시 평생학습원과 같은 통합 포털 이전으로 보임. 재단 공지는 포항시청 기관단체 공지사항(pohang_agent_notice)에 올라오면 거기서 받음. 새 주소를 찾으면 다시 켬
+  # 2026-12-13 www.phyf.or.kr 로 다시 열려 켬. (예전) 2026-10-31 확인: phyf.or.kr 이 어느 주소든 포항시청 첫 화면(www.pohang.go.kr/main.do)으로 넘어감 (중계·직접 모두, 10/30 부터 0건). 포항시 평생학습원과 같은 통합 포털 이전으로 보임. 재단 공지는 포항시청 기관단체 공지사항(pohang_agent_notice)에 올라오면 거기서 받음. 새 주소를 찾으면 다시 켬
   - id: phyf_recruit
     name: 포항시청소년재단 채용공고 (상담복지센터 집단강사 등)
     org_type: 청소년
@@ -2902,8 +2902,8 @@ sources:
     options:
       org_name: 포항시북부장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
-      row_selector: "div:has(> div.wr-subject)"
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "ul.list-body > li"
       date_selector: "div.wr-date"
       key_param: "wr_id"
 
@@ -2921,7 +2921,7 @@ sources:
     options:
       org_name: 창포종합사회복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: pcwc_notice
     name: 포항종합사회복지관 공지사항
@@ -2937,7 +2937,7 @@ sources:
     options:
       org_name: 포항종합사회복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: gjrehab_recruit
     name: 경주시장애인종합복지관 채용공고
@@ -2953,7 +2953,7 @@ sources:
     options:
       org_name: 경주시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: gjrehab_notice
     name: 경주시장애인종합복지관 공지사항
@@ -2969,7 +2969,7 @@ sources:
     options:
       org_name: 경주시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: gumirehab_notice
     name: 구미시장애인종합복지관 공지사항
@@ -2985,8 +2985,8 @@ sources:
     options:
       org_name: 구미시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
-      row_selector: "div:has(> div.wr-subject)"
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "ul.list-body > li"
       date_selector: "div.wr-date"
       key_param: "wr_id"
 
@@ -3004,7 +3004,7 @@ sources:
     options:
       org_name: 금오종합사회복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: adwelfare_recruit
     name: 안동시종합사회복지관 인재채용
@@ -3020,9 +3020,10 @@ sources:
     options:
       org_name: 안동시종합사회복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "li:has(a.na-subject)"
       title_selector: "a.na-subject"
+      date_selector: "div:has(> span.sr-only:-soup-contains(등록일))"
       key_param: "wr_id"
 
   - id: adwelfare_notice
@@ -3039,9 +3040,10 @@ sources:
     options:
       org_name: 안동시종합사회복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "li:has(a.na-subject)"
       title_selector: "a.na-subject"
+      date_selector: "div:has(> span.sr-only:-soup-contains(등록일))"
       key_param: "wr_id"
 
   - id: adrehab_recruit
@@ -3058,9 +3060,10 @@ sources:
     options:
       org_name: 안동시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "li:has(a.na-subject)"
       title_selector: "a.na-subject"
+      date_selector: "div:has(> span.sr-only:-soup-contains(등록일))"
       key_param: "wr_id"
 
   - id: adrehab_notice
@@ -3077,9 +3080,10 @@ sources:
     options:
       org_name: 안동시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "li:has(a.na-subject)"
       title_selector: "a.na-subject"
+      date_selector: "div:has(> span.sr-only:-soup-contains(등록일))"
       key_param: "wr_id"
 
   - id: gbrc_notice
@@ -3096,8 +3100,8 @@ sources:
     options:
       org_name: 경상북도장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
-      row_selector: "div:has(> div.wr-subject)"
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "ul.list-body > li"
       date_selector: "div.wr-date"
       key_param: "wr_id"
 
@@ -3115,7 +3119,7 @@ sources:
     options:
       org_name: 김천시노인복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: ":has(> .bo_subject):not(.bo_subject)"
       title_selector: "a.bo_subject"
       date_selector: ".bo_info"
@@ -3135,7 +3139,7 @@ sources:
     options:
       org_name: 김천시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: bugok_notice
     name: 김천부곡사회복지관 공지사항
@@ -3151,9 +3155,10 @@ sources:
     options:
       org_name: 김천부곡사회복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "div:has(> div.wr-subject)"
       title_selector: "div.wr-subject a"
+      date_selector: "div.wr-date"
 
   - id: yjrehab_notice
     name: 영주시장애인종합복지관 공지사항
@@ -3169,7 +3174,7 @@ sources:
     options:
       org_name: 영주시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "[class$=table_list_wrap] li"
       title_selector: "p.sbj"
       key_param: "wr_id"
@@ -3188,8 +3193,8 @@ sources:
     options:
       org_name: 영천시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
-      row_selector: "div:has(> div.wr-subject)"
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "ul.list-body > li"
       date_selector: "div.wr-date"
       key_param: "wr_id"
 
@@ -3207,8 +3212,8 @@ sources:
     options:
       org_name: 상주시장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
-      row_selector: "div:has(> div.wr-subject)"
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "ul.list-body > li"
       date_selector: "div.wr-date"
       key_param: "wr_id"
 
@@ -3226,7 +3231,7 @@ sources:
     options:
       org_name: 문경시종합사회복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: gsnb_notice
     name: 금성노인복지관 소통과 알림 (노인교실 강사)
@@ -3242,7 +3247,7 @@ sources:
     options:
       org_name: 금성노인복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: gsnb_recruit
     name: 금성노인복지관 채용공고
@@ -3258,7 +3263,7 @@ sources:
     options:
       org_name: 금성노인복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: yygswc_recruit
     name: 영양군노인복지관 채용공고 (강사 모집)
@@ -3274,7 +3279,7 @@ sources:
     options:
       org_name: 영양군노인복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: yygswc_notice
     name: 영양군노인복지관 공지사항
@@ -3290,7 +3295,7 @@ sources:
     options:
       org_name: 영양군노인복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: ycsilver_notice
     name: 예천군노인복지관 공지사항
@@ -3306,7 +3311,7 @@ sources:
     options:
       org_name: 예천군노인복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       kr_relay: true
 
   - id: bonghwa_senior_notice
@@ -3323,7 +3328,7 @@ sources:
     options:
       org_name: 봉화군노인복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: bonghwa_senior_recruit
     name: 봉화군노인복지관 채용공고
@@ -3339,7 +3344,7 @@ sources:
     options:
       org_name: 봉화군노인복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: ujrehab_notice
     name: 울진군장애인종합복지관 공지사항
@@ -3355,8 +3360,8 @@ sources:
     options:
       org_name: 울진군장애인종합복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
-      row_selector: "div:has(> div.wr-subject)"
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
+      row_selector: "ul.list-body > li"
       date_selector: "div.wr-date"
       key_param: "wr_id"
 
@@ -3374,7 +3379,7 @@ sources:
     options:
       org_name: 성주군종합사회복지관
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: gacf_notice
     name: 경북문화재단 공지사항
@@ -3390,7 +3395,7 @@ sources:
     options:
       org_name: 경북문화재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "div:has(> div.subject)"
       title_selector: "div.subject a"
       date_selector: "div.date"
@@ -3410,7 +3415,7 @@ sources:
     options:
       org_name: 경북문화재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "div:has(> div.subject)"
       title_selector: "div.subject a"
       date_selector: "div.date"
@@ -3430,7 +3435,7 @@ sources:
     options:
       org_name: 한국정신문화재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "div:has(> div.subject)"
       title_selector: "div.subject a"
       date_selector: "div.date"
@@ -3450,7 +3455,7 @@ sources:
     options:
       org_name: 한국정신문화재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "div:has(> div.subject)"
       title_selector: "div.subject a"
       date_selector: "div.date"
@@ -3470,7 +3475,7 @@ sources:
     options:
       org_name: 청송문화관광재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: cctf_recruit
     name: 청송문화관광재단 채용공고
@@ -3486,7 +3491,7 @@ sources:
     options:
       org_name: 청송문화관광재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: ydct_notice
     name: 영덕문화관광재단 알림
@@ -3502,7 +3507,7 @@ sources:
     options:
       org_name: 영덕문화관광재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       kr_relay: true
 
   - id: ydct_public
@@ -3519,7 +3524,7 @@ sources:
     options:
       org_name: 영덕문화관광재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       kr_relay: true
 
   - id: gsctf_notice
@@ -3536,9 +3541,10 @@ sources:
     options:
       org_name: 경산문화관광재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
       row_selector: "ul:has(> li[data-col-idx=tit])"
       link_template: "https://gsctf.or.kr/user/notice/announcement/view?idx={0}"
+      date_selector: "li[data-col-idx=date]"
 
   - id: phyf_notice
     name: 포항시청소년재단 공지사항
@@ -3554,7 +3560,7 @@ sources:
     options:
       org_name: 포항시청소년재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
   - id: phyf_counsel_notice
     name: 포항시청소년상담복지센터 공지사항
@@ -3570,7 +3576,7 @@ sources:
     options:
       org_name: 포항시청소년재단
       org_fixed: true
-      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 인력풀, 활동지도]
+      include: [강사, 코치, 트레이너, 튜터, 멘토, 지도자, 강습, 방과후, 활동지도]
 
 
   # ─────────────────────────────── 해외 서버(GitHub 러너) 접속이 안 돼서 뺀 곳 (2026-10-05)
