@@ -234,6 +234,15 @@ GitHub 예약 실행(cron)은 저장소의 **기본 브랜치**에 있는 워크
 > **Settings → Actions → General → Fork pull request workflows** 에서 **Require approval for all external contributors** 를 켜 두세요
 > (이 저장소의 워크플로는 Pull Request 로 한국 PC 를 쓰지 않습니다). 저장소를 비공개로 바꿔도 됩니다.
 
+### 매일 아침 제시간에 시작하기 (한국 PC 작업 스케줄러)
+
+GitHub 무료 예약 실행은 몇 시간씩 늦게 시작합니다(저녁에 시작한 날도 있음). 실행기를 깐 한국 PC 에서 한 번만
+`scripts/install_korea_schedule.ps1` 을 관리자 PowerShell 로 실행하면, 매일 05:40 에 PC 가 GitHub 에 시작 신호를 보냅니다.
+05:40 한국 PC 수집(korea.yml) → 끝나면 매일 메일(daily.yml) → 06:10 안팎 메일 도착.
+필요한 것: Actions 읽기·쓰기 권한만 준 GitHub 토큰(fine-grained, 이 저장소만). 만드는 방법은 스크립트 맨 위에 있습니다.
+PC 가 꺼진 날은 GitHub 예약 세 번이 예전처럼 대신하고, 이미 보낸 날에는 나머지 예약이 건너뛰어 메일이 두 번 가지 않습니다.
+신호 기록: `C:\ProgramData\kyeongbuk\kick.log`. 지우기: `.\install_korea_schedule.ps1 -Remove`.
+
 ## 동작 방식
 
 ```

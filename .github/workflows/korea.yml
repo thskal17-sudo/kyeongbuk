@@ -8,10 +8,18 @@ on:
   schedule:
     # 매일 05:47 KST (= UTC 20:47). 매일 메일(06:17)보다 30분 먼저
     - cron: "47 20 * * *"
+  # 한국 PC 작업 스케줄러가 매일 05:40 에 kick_daily=true 로 시작한다 (GitHub 예약은 몇 시간씩 늦음).
+  # 설치: scripts/install_korea_schedule.ps1
   workflow_dispatch:
+    inputs:
+      kick_daily:
+        description: "끝나면 매일 메일 작업(daily.yml)을 예약 실행처럼 시작"
+        type: boolean
+        default: false
 
 permissions:
   contents: write # state-korea 브랜치에 수집 기록(DB) 저장
+  actions: write # 끝나고 daily.yml 시작 (kick_daily)
 
 # PC 가 꺼져 있으면 작업이 실행기를 기다리며 쌓이므로, 다음 날 작업이 오면 앞의 것은 취소한다
 concurrency:
@@ -54,3 +62,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/state_db.sh save data/korea.db state-korea
+
+      # 한국 PC 결과를 저장한 다음 매일 메일을 시작한다. 수집이 실패해도 메일은 나가게 always()
+      - name: 매일 메일 작업 시작
+        if: always() && inputs.kick_daily
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/daily.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"scheduled":"true"}}'
+          echo "daily.yml 시작함 (scheduled=true)"
